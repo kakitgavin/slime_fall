@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://8tkxd2w55iat"]
+
+[ext_resource type="Script" uid="uid://5pgmddntn63" path="res://script/camera.gd" id="1_33cqm"]
+[ext_resource type="TileSet" uid="uid://1b0p62wdj7gj" path="res://tilemap2.tres" id="1_dbls1"]
+[ext_resource type="Script" uid="uid://o5d1ppjlyuiq" path="res://script/gameManager.gd" id="1_p1ry8"]
+[ext_resource type="PackedScene" uid="uid://c7hinbem5ky0f" path="res://scene/player.tscn" id="2_33cqm"]
+[ext_resource type="Script" uid="uid://uy1bt6v3x4ce" path="res://script/score_manager.gd" id="2_ll5lq"]
+[ext_resource type="Script" uid="uid://c6m51xooh1ii5" path="res://script/labelGameOver.gd" id="4_xwcet"]
+[ext_resource type="Script" uid="uid://d2r6t7bp24n8" path="res://script/tileMapLayer.gd" id="5_xlg7c"]
+[ext_resource type="PackedScene" uid="uid://bknw5kgj1ygck" path="res://scene/enemy.tscn" id="6_qpk70"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_33cqm"]
+size = Vector2(104, 241)
+
+[node name="Game" type="Node2D" unique_id=842628176]
+
+[node name="gameManager" type="Node2D" parent="." unique_id=616414520]
+script = ExtResource("1_p1ry8")
+
+[node name="scoreManager" type="Node2D" parent="." unique_id=2033537538]
+script = ExtResource("2_ll5lq")
+
+[node name="gamePlay" type="Node2D" parent="." unique_id=1205293889]
+
+[node name="Camera2D" type="Camera2D" parent="gamePlay" unique_id=679380292]
+position = Vector2(-108, 0)
+anchor_mode = 0
+script = ExtResource("1_33cqm")
+
+[node name="Area2D" type="Area2D" parent="gamePlay/Camera2D" unique_id=1647901215]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gamePlay/Camera2D/Area2D" unique_id=432093334]
+position = Vector2(160, 120.5)
+shape = SubResource("RectangleShape2D_33cqm")
+
+[node name="LabelGameOver" type="Label" parent="gamePlay/Camera2D" unique_id=106059577]
+visible = false
+z_index = 10
+offset_left = 219.0
+offset_top = 104.0
+offset_right = 404.0
+offset_bottom = 187.0
+scale = Vector2(0.5, 0.5)
+text = "Game Over !
+press UP key to restart
+press DOWN key to quit"
+horizontal_alignment = 1
+script = ExtResource("4_xwcet")
+
+[node name="score" type="Label" parent="gamePlay/Camera2D" unique_id=1579629439]
+offset_left = 28.0
+offset_top = 214.00002
+offset_right = 114.25
+offset_bottom = 237.00002
+scale = Vector2(0.8, 0.8)
+text = "0"
+horizontal_alignment = 2
+
+[node name="TileMapLayer" type="TileMapLayer" parent="gamePlay" unique_id=766407240]
+tile_map_data = PackedByteArray("AAAAAAAAAwAFAAEAAAAAAAEAAwAFAAEAAAAAAAIAAwAFAAEAAAAAAAMAAwAFAAEAAAAAAAQAAwAFAAEAAAAAAAUAAwAFAAEAAAAAAAYAAwAFAAEAAAAAAAcAAwAFAAEAAAAAAAgAAwAFAAEAAAAAAAkAAwAFAAEAAAAMAAAAAwADAAEAAAAMAAEAAwADAAEAAAAMAAIAAwADAAEAAAAMAAMAAwADAAEAAAAMAAQAAwADAAEAAAAMAAUAAwADAAEAAAAMAAYAAwADAAEAAAAMAAcAAwADAAEAAAAMAAgAAwADAAEAAAAMAAkAAwADAAEAAAABAAAAAwABAAEAAAACAAAAAwABAAEAAAADAAAAAwABAAEAAAAEAAAAAwABAAEAAAAFAAAAAwABAAEAAAAGAAAAAwABAAEAAAAHAAAAAwABAAEAAAAIAAAAAwABAAEAAAAJAAAAAwABAAEAAAAKAAAAAwABAAEAAAALAAAAAwABAAEAAAABAAEAAwABAAEAAAABAAIAAwABAAEAAAABAAMAAwABAAEAAAABAAQAAwABAAEAAAABAAUAAwABAAEAAAABAAYAAwAEAAAAAAABAAcAAwABAAEAAAABAAgAAwABAAEAAAABAAkAAwABAAEAAAACAAEAAwABAAEAAAACAAIAAwABAAEAAAACAAMAAwABAAEAAAACAAQAAwABAAEAAAACAAUAAwABAAEAAAACAAYAAwAEAAAAAAACAAcAAwABAAEAAAACAAgAAwABAAEAAAACAAkAAwABAAEAAAADAAEAAwABAAEAAAADAAIAAwABAAEAAAADAAMAAwABAAEAAAADAAQAAwABAAEAAAADAAUAAwABAAEAAAADAAYAAwAEAAAAAAADAAcAAwABAAEAAAADAAgAAwABAAEAAAADAAkAAwABAAEAAAAEAAEAAwABAAEAAAAEAAIAAwABAAEAAAAEAAMAAwABAAEAAAAEAAQAAwABAAEAAAAEAAUAAwABAAEAAAAEAAYAAwABAAEAAAAEAAcAAwABAAEAAAAEAAgAAwABAAEAAAAEAAkAAwABAAEAAAAFAAEAAwABAAEAAAAFAAIAAwABAAEAAAAFAAMAAwABAAEAAAAFAAQAAwABAAEAAAAFAAUAAwABAAEAAAAFAAYAAwABAAEAAAAFAAcAAwABAAEAAAAFAAgAAwABAAEAAAAFAAkAAwABAAEAAAAGAAEAAwABAAEAAAAGAAIAAwABAAEAAAAGAAMAAwABAAEAAAAGAAQAAwABAAEAAAAGAAUAAwABAAEAAAAGAAYAAwABAAEAAAAGAAcAAwABAAEAAAAGAAgAAwABAAEAAAAGAAkAAwABAAEAAAAHAAEAAwABAAEAAAAHAAIAAwABAAEAAAAHAAMAAwABAAEAAAAHAAQAAwABAAEAAAAHAAUAAwABAAEAAAAHAAYAAwABAAEAAAAHAAcAAwABAAEAAAAHAAgAAwABAAEAAAAHAAkAAwABAAEAAAAIAAEAAwABAAEAAAAIAAIAAwABAAEAAAAIAAMAAwABAAEAAAAIAAQAAwABAAEAAAAIAAUAAwABAAEAAAAIAAYAAwABAAEAAAAIAAcAAwABAAEAAAAIAAgAAwABAAEAAAAIAAkAAwABAAEAAAAJAAEAAwABAAEAAAAJAAIAAwABAAEAAAAJAAMAAwABAAEAAAAJAAQAAwABAAEAAAAJAAUAAwABAAEAAAAJAAYAAwAEAAAAAAAJAAcAAwABAAEAAAAJAAgAAwABAAEAAAAJAAkAAwABAAEAAAAKAAEAAwABAAEAAAAKAAIAAwABAAEAAAAKAAMAAwABAAEAAAAKAAQAAwABAAEAAAAKAAUAAwABAAEAAAAKAAYAAwAEAAAAAAAKAAcAAwABAAEAAAAKAAgAAwABAAEAAAAKAAkAAwABAAEAAAALAAEAAwABAAEAAAALAAIAAwABAAEAAAALAAMAAwABAAEAAAALAAQAAwABAAEAAAALAAUAAwABAAEAAAALAAYAAwAEAAAAAAALAAcAAwABAAEAAAALAAgAAwABAAEAAAALAAkAAwABAAEAAAA=")
+tile_set = ExtResource("1_dbls1")
+script = ExtResource("5_xlg7c")
+enemy_scene = ExtResource("6_qpk70")
+
+[node name="Player" parent="gamePlay" unique_id=1377029582 instance=ExtResource("2_33cqm")]
+position = Vector2(16, 25)
+
+[connection signal="body_exited" from="gamePlay/Camera2D/Area2D" to="gamePlay/Camera2D" method="_on_area_2d_body_exited"]

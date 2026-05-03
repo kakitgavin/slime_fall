@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bqgh6f2k4nkup"]
+
+[ext_resource type="Script" uid="uid://ddk4h5jjfsr27" path="res://script/main_menu.gd" id="1_nn17b"]
+
+[node name="MainMenu" type="Node2D" unique_id=264874381]
+script = ExtResource("1_nn17b")
+
+[node name="Label" type="Label" parent="." unique_id=1477166808]
+offset_left = 80.0
+offset_top = 120.0
+offset_right = 240.0
+offset_bottom = 143.0
+text = "Press UP key to start
+Press Down key to 	quit"
